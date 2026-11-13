@@ -11,7 +11,7 @@ Direkter Link auf eine Animation (z. B. zum Einbetten in Moodle):
 | Animation | Inhalt | Kapitel |
 |---|---|---|
 | [`ackermann.gif`](animations/ackermann.gif) | Ackermann / **bicycle model**: the steering angle `φ` sets the turning radius `r = L / tan φ` about the rear-axle ICC | Kinematics (car-like / Ackermann) |
-| [`bayes_door.gif`](animations/bayes_door.gif) | **Recursive Bayes update** (door example): the noisy sensor reading `z` reshapes the belief `p(open)` via Bayes rule, shown as an area picture (prior × sensor model, normalized) | Probabilistic robotics (Bayes filter) |
+| [`bayes_door.gif`](animations/bayes_door.gif) | **Recursive Bayes update** (door example): the noisy sensor reading `z` reshapes the belief `p(open)` via Bayes' rule, shown as an area picture (prior × sensor model, normalized) | Probabilistic robotics (Bayes filter) |
 | [`bruteforce_nn.gif`](animations/bruteforce_nn.gif) | **Brute-force NN search**: measure the distance to every point (N checks) — the baseline that kd-tree improves on | ICP / NN search |
 | [`bt_execution.gif`](animations/bt_execution.gif) | **Behaviour tree ticking**: the example tree is ticked over three cycles; nodes light up by status (Success/Failure/Running). When the battery drops, the priority charge branch preempts and the rest is not ticked — reactivity | Architectures (behaviour trees) |
 | [`bug1.gif`](animations/bug1.gif) | **Bug 1**: head for the goal; on contact, circumnavigate the *whole* obstacle recording the closest point, return to it, then leave — thorough but inefficient | Navigation (Bug algorithms) |
@@ -28,6 +28,8 @@ Direkter Link auf eine Animation (z. B. zum Einbetten in Moodle):
 | [`icp.gif`](animations/icp.gif) | ICP: nearest-neighbour correspondences + rigid transform, iterating to convergence | `icp01..03` |
 | [`kalman.gif`](animations/kalman.gif) | Kalman filter: per step, the model-based **prediction** (red), the **measurement** (green) and the fused **posterior** (blue) normal distributions | Least-Squares / Kalman (normal-distribution fusion, `example_03`) |
 | [`kalman2d_gps.gif`](animations/kalman2d_gps.gif) | **2D Kalman filter with GPS**: a constant-velocity KF fuses noisy GPS fixes into a smooth track with a shrinking covariance ellipse — far better than the raw scatter | Kalman (2D tracking) |
+| [`kalman_measurement_only.gif`](animations/kalman_measurement_only.gif) | **Intro example, measurement only**: the rail robot gets one noisy position fix per second — every fix has the same spread, and a velocity from two fixes jumps around | Kalman (intro example, `example_01`) |
+| [`kalman_model_only.gif`](animations/kalman_model_only.gif) | **Intro example, model only**: start position and a slightly wrong constant velocity are propagated without measurements — the normal distribution widens and the true robot drifts away from the mean | Kalman (intro example, `example_02`) |
 | [`kdtree_build.gif`](animations/kdtree_build.gif) | **kd-tree construction**: recursive median split (alternating x/y) shown as a space partition (left) and the tree growing level by level (right) | ICP / NN search (`kd_01`, `kd_final`) |
 | [`kdtree_nn.gif`](animations/kdtree_nn.gif) | **kd-tree NN search** for `q=(4,3)`: descend to the leaf, then prune subtrees the search ball cannot reach — only 4 of 10 points checked | ICP / NN search |
 | [`mcl.gif`](animations/mcl.gif) | **Map-based MCL**: particles spread over the free space of a floor plan are weighted by their simulated range scan vs. the real scan, and resample — global localization collapses onto the true pose | Localization / SLAM (MCL) |
@@ -119,6 +121,14 @@ Direkter Link auf eine Animation (z. B. zum Einbetten in Moodle):
 ### kalman2d_gps
 
 ![kalman2d_gps.gif](animations/kalman2d_gps.gif)
+
+### kalman_measurement_only
+
+![kalman_measurement_only.gif](animations/kalman_measurement_only.gif)
+
+### kalman_model_only
+
+![kalman_model_only.gif](animations/kalman_model_only.gif)
 
 ### kdtree_build
 
