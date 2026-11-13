@@ -11,7 +11,7 @@ Direkter Link auf eine Animation (z. B. zum Einbetten in Moodle):
 | Animation | Inhalt | Kapitel |
 |---|---|---|
 | [`ackermann.gif`](animations/ackermann.gif) | Ackermann / **bicycle model**: the steering angle `φ` sets the turning radius `r = L / tan φ` about the rear-axle ICC | Kinematics (car-like / Ackermann) |
-| [`bayes_door.gif`](animations/bayes_door.gif) |  |  |
+| [`bayes_door.gif`](animations/bayes_door.gif) | **Recursive Bayes update** (door example): the noisy sensor reading `z` reshapes the belief `p(open)` via Bayes rule, shown as an area picture (prior × sensor model, normalized) | Probabilistic robotics (Bayes filter) |
 | [`bruteforce_nn.gif`](animations/bruteforce_nn.gif) | **Brute-force NN search**: measure the distance to every point (N checks) — the baseline that kd-tree improves on | ICP / NN search |
 | [`bt_execution.gif`](animations/bt_execution.gif) | **Behaviour tree ticking**: the example tree is ticked over three cycles; nodes light up by status (Success/Failure/Running). When the battery drops, the priority charge branch preempts and the rest is not ticked — reactivity | Architectures (behaviour trees) |
 | [`bug1.gif`](animations/bug1.gif) | **Bug 1**: head for the goal; on contact, circumnavigate the *whole* obstacle recording the closest point, return to it, then leave — thorough but inefficient | Navigation (Bug algorithms) |
