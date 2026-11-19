@@ -26,6 +26,7 @@ Direkter Link auf eine Animation (z. B. zum Einbetten in Moodle):
 | [`frontier_exploration.gif`](animations/frontier_exploration.gif) | **Frontier-based exploration**: drive to the nearest frontier (free cell next to unknown), sense, repeat until the reachable map is fully mapped | Navigation / SLAM (autonomous exploration) |
 | [`gimbal_lock.gif`](animations/gimbal_lock.gif) | **Gimbal lock**: three nested gimbals (yaw Z, pitch Y', roll X''); as the pitch goes to 90° the yaw and roll axis become parallel and one rotational DOF is lost — the side panel tracks the angle between them down to 0° | Math foundations (Euler angles, gimbal lock) |
 | [`icp.gif`](animations/icp.gif) | ICP: nearest-neighbour correspondences + rigid transform, iterating to convergence | `icp01..03` |
+| [`icp_odometry.gif`](animations/icp_odometry.gif) | **ICP with odometry as initial guess**: the same two scans of a room, matched from the identity (stuck in a local minimum) and after pre-transforming scan 2 with the (slightly wrong) odometry (converges to the true pose in a few iterations) | ICP (odometry as initial guess) |
 | [`kalman.gif`](animations/kalman.gif) | Kalman filter: per step, the model-based **prediction** (red), the **measurement** (green) and the fused **posterior** (blue) normal distributions | Least-Squares / Kalman (normal-distribution fusion, `example_03`) |
 | [`kalman2d_gps.gif`](animations/kalman2d_gps.gif) | **2D Kalman filter with GPS**: a constant-velocity KF fuses noisy GPS fixes into a smooth track with a shrinking covariance ellipse — far better than the raw scatter | Kalman (2D tracking) |
 | [`kalman_measurement_only.gif`](animations/kalman_measurement_only.gif) | **Intro example, measurement only**: the rail robot gets one noisy position fix per second — every fix has the same spread, and a velocity from two fixes jumps around | Kalman (intro example, `example_01`) |
@@ -113,6 +114,10 @@ Direkter Link auf eine Animation (z. B. zum Einbetten in Moodle):
 ### icp
 
 ![icp.gif](animations/icp.gif)
+
+### icp_odometry
+
+![icp_odometry.gif](animations/icp_odometry.gif)
 
 ### kalman
 
