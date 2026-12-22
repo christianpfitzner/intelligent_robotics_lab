@@ -11,6 +11,7 @@ Direkter Link auf eine Animation (z. B. zum Einbetten in Moodle):
 | Animation | Inhalt | Kapitel |
 |---|---|---|
 | [`ackermann.gif`](animations/ackermann.gif) | Ackermann / **bicycle model**: the steering angle `φ` sets the turning radius `r = L / tan φ` about the rear-axle ICC | Kinematics (car-like / Ackermann) |
+| [`arm2r.gif`](animations/arm2r.gif) | **Planar 2R arm**: the end effector follows a line at 0.1 m/s with resolved-rate control `q̇ = J⁻¹ẋ`; towards the stretched pose `det J = l₁l₂ sin θ₂ → 0`, the velocity ellipse collapses and the joint speeds explode | Manipulators (forward kinematics, Jacobian, singularities) |
 | [`bayes_door.gif`](animations/bayes_door.gif) | **Recursive Bayes update** (door example): the noisy sensor reading `z` reshapes the belief `p(open)` via Bayes' rule, shown as an area picture (prior × sensor model, normalized) | Probabilistic robotics (Bayes filter) |
 | [`braitenberg.gif`](animations/braitenberg.gif) | **Braitenberg vehicles**: same body and start, only the wiring differs — (a) uncrossed + steers toward the light and rams it, (b) crossed + steers away, (c) uncrossed − flees slowly, (d) crossed − approaches and stops. Sensors look slightly inward as in the figure; with outward sensors every behaviour flips | Navigation (reactive, Braitenberg vehicle) |
 | [`bruteforce_nn.gif`](animations/bruteforce_nn.gif) | **Brute-force NN search**: measure the distance to every point (N checks) — the baseline that kd-tree improves on | ICP / NN search |
@@ -26,6 +27,7 @@ Direkter Link auf eine Animation (z. B. zum Einbetten in Moodle):
 | [`ekf_localization.gif`](animations/ekf_localization.gif) | **EKF localization**: range–bearing to landmarks; the covariance ellipse grows on prediction and shrinks on each landmark correction | Kalman (EKF, localization) |
 | [`frontier_exploration.gif`](animations/frontier_exploration.gif) | **Frontier-based exploration**: drive to the nearest frontier (free cell next to unknown), sense, repeat until the reachable map is fully mapped | Navigation / SLAM (autonomous exploration) |
 | [`gimbal_lock.gif`](animations/gimbal_lock.gif) | **Gimbal lock**: three nested gimbals (yaw Z, pitch Y', roll X''); as the pitch goes to 90° the yaw and roll axis become parallel and one rotational DOF is lost — the side panel tracks the angle between them down to 0° | Math foundations (Euler angles, gimbal lock) |
+| [`gnss.gif`](animations/gnss.gif) | **GNSS clock as an unknown** (planar toy model): with a correct clock the ranges meet in one point; a clock error `c·δt` lengthens all ranges, ignoring it gives a wrong position, and Gauss–Newton for `(x, y, c·δt)` makes the corrected ranges meet again | Sensors (GNSS, why four satellites) |
 | [`icp.gif`](animations/icp.gif) | ICP: nearest-neighbour correspondences + rigid transform, iterating to convergence | `icp01..03` |
 | [`icp_odometry.gif`](animations/icp_odometry.gif) | **ICP with odometry as initial guess**: the same two scans of a room, matched from the identity (stuck in a local minimum) and after pre-transforming scan 2 with the (slightly wrong) odometry (converges to the true pose in a few iterations) | ICP (odometry as initial guess) |
 | [`kalman.gif`](animations/kalman.gif) | Kalman filter: per step, the model-based **prediction** (red), the **measurement** (green) and the fused **posterior** (blue) normal distributions | Least-Squares / Kalman (normal-distribution fusion, `example_03`) |
@@ -34,11 +36,14 @@ Direkter Link auf eine Animation (z. B. zum Einbetten in Moodle):
 | [`kalman_model_only.gif`](animations/kalman_model_only.gif) | **Intro example, model only**: start position and a slightly wrong constant velocity are propagated without measurements — the normal distribution widens and the true robot drifts away from the mean | Kalman (intro example, `example_02`) |
 | [`kdtree_build.gif`](animations/kdtree_build.gif) | **kd-tree construction**: recursive median split (alternating x/y) shown as a space partition (left) and the tree growing level by level (right) | ICP / NN search (`kd_01`, `kd_final`) |
 | [`kdtree_nn.gif`](animations/kdtree_nn.gif) | **kd-tree NN search** for `q=(4,3)`: descend to the leaf, then prune subtrees the search ball cannot reach — only 4 of 10 points checked | ICP / NN search |
+| [`least_squares.gif`](animations/least_squares.gif) | **Least squares, residuals as squares**: points of a wall arrive one by one, then the wall turns to 90°; ordinary LS (vertical residuals) breaks down, orthogonal LS in Hesse form (perpendicular residuals, `r`, `α`) turns with the wall | Least squares (2-D case, orthogonal LS, Hesse normal form) |
 | [`mcl.gif`](animations/mcl.gif) | **Map-based MCL**: particles spread over the free space of a floor plan are weighted by their simulated range scan vs. the real scan, and resample — global localization collapses onto the true pose | Localization / SLAM (MCL) |
 | [`mecanum.gif`](animations/mecanum.gif) | Mecanum **holonomic** platform: commanded body twist `(v_x, v_y, ω)` (forward, strafe, diagonal, turn) and the four wheel speeds from the inverse kinematics `w = (1/r)·T·[v_x v_y ω]` | Kinematics (omnidirectional / mecanum) |
 | [`occupancy_grid.gif`](animations/occupancy_grid.gif) | **Occupancy grid mapping** (known poses): every scan adds `l_free` along the beam and `l_occ` at the hit — the log-odds map converges from unknown (grey) to free/occupied | Localization / SLAM (grid mapping) |
 | [`odometry_drift.gif`](animations/odometry_drift.gif) | **Odometry drift**: dead reckoning vs ground truth — a small systematic wheel-scale error + noise makes the estimate (and the uncertainty ellipse) diverge; motivates external corrections | Kinematics / state-estimation motivation |
 | [`particle_filter.gif`](animations/particle_filter.gif) | **Monte Carlo Localization**: a particle cloud starts spread over the map (global localization) and collapses via predict / weight / **resample** onto the true pose, then tracks it | Localization / SLAM (MCL) |
+| [`pid_axis.gif`](animations/pid_axis.gif) | **PID position control of a joint axis**: P vs. PD vs. PID with the same gains, a setpoint step and a load torque; P oscillates, PD sags under the load, PID removes the steady-state error (saturation and anti-windup included) | Actuators (driving a motor, control) |
+| [`pid_path.gif`](animations/pid_path.gif) | **PID path following**: a differential-drive robot steers with `ω = −(K_p e + K_i ∫e + K_d ė)` on the cross-track error; with a 6 % wheel mismatch P oscillates, PD keeps an offset, PID ends on the path | Navigation (wall following, following a trajectory) |
 | [`potential_field.gif`](animations/potential_field.gif) | **Artificial potential field**: gradient descent on `U = U_att + U_rep`; a U-shaped obstacle traps the robot in a **local minimum** before the goal | Navigation (reactive / potential field) |
 | [`qlearning.gif`](animations/qlearning.gif) | **Tabular Q-learning** on a gridworld: over training episodes the state value `V(s)=max_a Q(s,a)` (colour) propagates backwards from the goal and the greedy policy (arrows) converges to a safe shortest path | Machine learning (reinforcement learning) |
 | [`ransac.gif`](animations/ransac.gif) | RANSAC line fitting: sample 2 points, fit, count inliers, keep best model | `ransac_1..4_iter` |
@@ -55,6 +60,10 @@ Direkter Link auf eine Animation (z. B. zum Einbetten in Moodle):
 ### ackermann
 
 ![ackermann.gif](animations/ackermann.gif)
+
+### arm2r
+
+![arm2r.gif](animations/arm2r.gif)
 
 ### bayes_door
 
@@ -116,6 +125,10 @@ Direkter Link auf eine Animation (z. B. zum Einbetten in Moodle):
 
 ![gimbal_lock.gif](animations/gimbal_lock.gif)
 
+### gnss
+
+![gnss.gif](animations/gnss.gif)
+
 ### icp
 
 ![icp.gif](animations/icp.gif)
@@ -148,6 +161,10 @@ Direkter Link auf eine Animation (z. B. zum Einbetten in Moodle):
 
 ![kdtree_nn.gif](animations/kdtree_nn.gif)
 
+### least_squares
+
+![least_squares.gif](animations/least_squares.gif)
+
 ### mcl
 
 ![mcl.gif](animations/mcl.gif)
@@ -167,6 +184,14 @@ Direkter Link auf eine Animation (z. B. zum Einbetten in Moodle):
 ### particle_filter
 
 ![particle_filter.gif](animations/particle_filter.gif)
+
+### pid_axis
+
+![pid_axis.gif](animations/pid_axis.gif)
+
+### pid_path
+
+![pid_path.gif](animations/pid_path.gif)
 
 ### potential_field
 
