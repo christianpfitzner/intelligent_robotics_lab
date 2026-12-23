@@ -25,6 +25,8 @@ Direkter Link auf eine Animation (z. B. zum Einbetten in Moodle):
 | [`dwa.gif`](animations/dwa.gif) | **Dynamic Window Approach**: every cycle sample `(v, ω)` from the dynamic window, roll out arcs, discard inadmissible (collision / cannot stop), execute the best-scored one | Navigation (local planning, DWA) |
 | [`ekf.gif`](animations/ekf.gif) | **EKF linearization**: a Gaussian pushed through a nonlinear `g(x)`; the true output (histogram) is skewed, but the EKF tangent approximation predicts a Gaussian — visualises the linearization bias | Kalman (Extended Kalman Filter) |
 | [`ekf_localization.gif`](animations/ekf_localization.gif) | **EKF localization**: range–bearing to landmarks; the covariance ellipse grows on prediction and shrinks on each landmark correction | Kalman (EKF, localization) |
+| [`euler_order.gif`](animations/euler_order.gif) | **3D rotations do not commute**: a box rotated by 90° about z and y, as `Rz Ry` vs. `Ry Rz` (different end poses), then `Rz Ry` read about fixed world axes vs. moving body axes (different motion, same end pose) | Math foundations (3D transformations) |
+| [`frame_chain.gif`](animations/frame_chain.gif) | **Chaining frames** world → robot → sensor: a robot drives a loop, the landmark is fixed in the world (`p_W = T_WR T_RS p_S`), but moves through the sensor frame (`p_S = T_RS⁻¹ T_WR⁻¹ p_W`) | Math foundations (2D transformations, sensor exercise) |
 | [`frontier_exploration.gif`](animations/frontier_exploration.gif) | **Frontier-based exploration**: drive to the nearest frontier (free cell next to unknown), sense, repeat until the reachable map is fully mapped | Navigation / SLAM (autonomous exploration) |
 | [`gimbal_lock.gif`](animations/gimbal_lock.gif) | **Gimbal lock**: three nested gimbals (yaw Z, pitch Y', roll X''); as the pitch goes to 90° the yaw and roll axis become parallel and one rotational DOF is lost — the side panel tracks the angle between them down to 0° | Math foundations (Euler angles, gimbal lock) |
 | [`gnss.gif`](animations/gnss.gif) | **GNSS clock as an unknown** (planar toy model): with a correct clock the ranges meet in one point; a clock error `c·δt` lengthens all ranges, ignoring it gives a wrong position, and Gauss–Newton for `(x, y, c·δt)` makes the corrected ranges meet again | Sensors (GNSS, why four satellites) |
@@ -54,6 +56,8 @@ Direkter Link auf eine Animation (z. B. zum Einbetten in Moodle):
 | [`rrt_star.gif`](animations/rrt_star.gif) | **RRT\***: choose the lowest-cost parent + rewire the neighbourhood — the tree grows straight "spokes" and the best path keeps shortening after it is first found (asymptotic optimality) | Navigation (probabilistic planning) |
 | [`rrt_star_dubins.gif`](animations/rrt_star_dubins.gif) | **Dubins-RRT\***: steering, parent choice and rewiring all use Dubins paths (min turning radius) — a tree of drivable curves whose best path keeps improving | Navigation / motion planning (kinodynamic) |
 | [`slam_ekf.gif`](animations/slam_ekf.gif) | **EKF-SLAM**: robot pose + landmark map estimated jointly; each landmark's covariance ellipse shrinks on re-observation, and loop closure sharpens the whole map at once | Localization / SLAM (EKF-SLAM) |
+| [`slerp.gif`](animations/slerp.gif) | **SLERP**: interpolation from `q_a` to `q_b` (shortest way, sign flip) — SLERP turns about one fixed axis at constant angular speed, normalised LERP takes the same path with uneven speed, linear Euler-angle interpolation takes a detour | Math foundations (quaternions, SLERP) |
+| [`transform2d.gif`](animations/transform2d.gif) | **Homogeneous 2D transformations, order of the factors**: `Tr(t)·R(φ)` vs. `R(φ)·Tr(t)` (φ = 90°, t = (2, 1)); first read right → left about the fixed world axes, then left → right in the moving body frame — different paths, same end poses | Math foundations (2D transformations) |
 | [`ukf_sigma.gif`](animations/ukf_sigma.gif) | **Unscented transform**: a polar Gaussian through `g(r,θ)=(r cosθ, r sinθ)` — the UKF's sigma points match the curved true distribution where the EKF's linearized ellipse is biased | Kalman (UKF) |
 
 ## Vorschau
@@ -117,6 +121,14 @@ Direkter Link auf eine Animation (z. B. zum Einbetten in Moodle):
 ### ekf_localization
 
 ![ekf_localization.gif](animations/ekf_localization.gif)
+
+### euler_order
+
+![euler_order.gif](animations/euler_order.gif)
+
+### frame_chain
+
+![frame_chain.gif](animations/frame_chain.gif)
 
 ### frontier_exploration
 
@@ -233,6 +245,14 @@ Direkter Link auf eine Animation (z. B. zum Einbetten in Moodle):
 ### slam_ekf
 
 ![slam_ekf.gif](animations/slam_ekf.gif)
+
+### slerp
+
+![slerp.gif](animations/slerp.gif)
+
+### transform2d
+
+![transform2d.gif](animations/transform2d.gif)
 
 ### ukf_sigma
 
