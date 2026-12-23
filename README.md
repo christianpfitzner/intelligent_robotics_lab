@@ -45,6 +45,7 @@ Direkter Link auf eine Animation (z. B. zum Einbetten in Moodle):
 | [`pid_axis.gif`](animations/pid_axis.gif) | **PID position control of a joint axis**: P vs. PD vs. PID with the same gains, a setpoint step and a load torque; P oscillates, PD sags under the load, PID removes the steady-state error (saturation and anti-windup included) | Actuators (driving a motor, control) |
 | [`pid_path.gif`](animations/pid_path.gif) | **PID path following**: a differential-drive robot steers with `ω = −(K_p e + K_i ∫e + K_d ė)` on the cross-track error; with a 6 % wheel mismatch P oscillates, PD keeps an offset, PID ends on the path | Navigation (wall following, following a trajectory) |
 | [`potential_field.gif`](animations/potential_field.gif) | **Artificial potential field**: gradient descent on `U = U_att + U_rep`; a U-shaped obstacle traps the robot in a **local minimum** before the goal | Navigation (reactive / potential field) |
+| [`prm.gif`](animations/prm.gif) | **Probabilistic Road Map**: sample configurations (discard those in obstacles), connect every node to all nodes within `d_max` with a free straight line, attach start and goal and search the shortest path (Dijkstra); further queries reuse the same roadmap (multi-query) | Navigation (probabilistic planning, PRM, `fig:nav:prm:1`) |
 | [`qlearning.gif`](animations/qlearning.gif) | **Tabular Q-learning** on a gridworld: over training episodes the state value `V(s)=max_a Q(s,a)` (colour) propagates backwards from the goal and the greedy policy (arrows) converges to a safe shortest path | Machine learning (reinforcement learning) |
 | [`ransac.gif`](animations/ransac.gif) | RANSAC line fitting: sample 2 points, fit, count inliers, keep best model | `ransac_1..4_iter` |
 | [`ransac_circle.gif`](animations/ransac_circle.gif) | **RANSAC circle fitting** on a laser scan of a pillar (+ wall, clutter): sample 3 points, circumcircle, count inliers in the ±τ band, keep the best — then LS refit on the inliers vs. LS over all points | Robust estimation (RANSAC circle) |
@@ -196,6 +197,10 @@ Direkter Link auf eine Animation (z. B. zum Einbetten in Moodle):
 ### potential_field
 
 ![potential_field.gif](animations/potential_field.gif)
+
+### prm
+
+![prm.gif](animations/prm.gif)
 
 ### qlearning
 
